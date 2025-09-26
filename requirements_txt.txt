@@ -1,0 +1,26 @@
+# Python Machine Learning Examples Dependencies
+# Compatible with Python 3.8+
+
+# Core ML Library
+scikit-learn>=1.3.0
+
+# Data Manipulation
+pandas>=1.5.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Jupyter Notebooks (optional)
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Additional useful libraries
+scipy>=1.10.0
+plotly>=5.0.0  # For interactive plots (optional)
+
+# Development tools (optional)
+black>=23.0.0  # Code formatter
+flake8>=6.0.0  # Linter
+pytest>=7.0.0  # Testing

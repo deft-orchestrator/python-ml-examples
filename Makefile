@@ -69,11 +69,11 @@ run-classification:
 	@echo "----------------------------------------"
 	@if [ -f "classification/wine_classification.py" ]; then \
 		echo "Running Wine Classification..."; \
-		cd classification && python wine_classification.py; \
+		(cd classification && python wine_classification.py); \
 	fi
 	@if [ -f "classification/digit_classification.py" ]; then \
 		echo "Running Digit Classification..."; \
-		cd classification && python digit_classification.py; \
+		(cd classification && python digit_classification.py); \
 	fi
 	@echo "✅ Classification examples completed!"
 
@@ -83,7 +83,7 @@ run-regression:
 	@echo "-----------------------------------"
 	@if [ -f "regression/housing_regression.py" ]; then \
 		echo "Running Housing Regression..."; \
-		cd regression && python housing_regression.py; \
+		(cd regression && python housing_regression.py); \
 	fi
 	@echo "✅ Regression examples completed!"
 
@@ -93,7 +93,7 @@ run-clustering:
 	@echo "----------------------------------"
 	@if [ -f "clustering/iris_clustering.py" ]; then \
 		echo "Running Iris Clustering..."; \
-		cd clustering && python iris_clustering.py; \
+		(cd clustering && python iris_clustering.py); \
 	fi
 	@echo "✅ Clustering examples completed!"
 
@@ -103,7 +103,7 @@ run-dimred:
 	@echo "-----------------------------------------------"
 	@if [ -f "dimensionality_reduction/dimensionality_reduction.py" ]; then \
 		echo "Running PCA & t-SNE..."; \
-		cd dimensionality_reduction && python dimensionality_reduction.py; \
+		(cd dimensionality_reduction && python dimensionality_reduction.py); \
 	fi
 	@echo "✅ Dimensionality reduction examples completed!"
 
@@ -113,7 +113,7 @@ run-anomaly:
 	@echo "----------------------------------------"
 	@if [ -f "anomaly_detection/anomaly_detection.py" ]; then \
 		echo "Running Isolation Forest & Multi-Method..."; \
-		cd anomaly_detection && python anomaly_detection.py; \
+		(cd anomaly_detection && python anomaly_detection.py); \
 	fi
 	@echo "✅ Anomaly detection examples completed!"
 
@@ -150,24 +150,7 @@ jupyter:
 docs:
 	@echo "📚 Generating documentation..."
 	@echo "Creating method comparison table..."
-	@python -c "
-import pandas as pd
-import os
-
-# Create method comparison
-methods = {
-    'Method': ['Random Forest', 'SVM', 'Ridge Regression', 'K-Means', 'PCA', 'Isolation Forest'],
-    'Type': ['Classification', 'Classification', 'Regression', 'Clustering', 'Dim Reduction', 'Anomaly Detection'],
-    'Dataset': ['Wine', 'Digits', 'Housing', 'Iris', 'Digits', 'Synthetic'],
-    'Expected Performance': ['95-100%', '95-98%', 'R²: 0.6-0.7', 'ARI: 0.7-0.9', '90% var: ~25 comp', 'F1: 0.7-0.8'],
-    'Best For': ['Tabular data', 'High-dim data', 'Linear relationships', 'Spherical clusters', 'Visualization', 'Outlier detection']
-}
-
-df = pd.DataFrame(methods)
-os.makedirs('docs', exist_ok=True)
-df.to_markdown('docs/method_comparison.md', index=False)
-print('✅ Method comparison table created: docs/method_comparison.md')
-"
+	@python -c "import pandas as pd; import os; methods = {'Method': ['Random Forest', 'SVM', 'Ridge Regression', 'K-Means', 'PCA', 'Isolation Forest'], 'Type': ['Classification', 'Classification', 'Regression', 'Clustering', 'Dim Reduction', 'Anomaly Detection'], 'Dataset': ['Wine', 'Digits', 'Housing', 'Iris', 'Digits', 'Synthetic'], 'Expected Performance': ['95-100%', '95-98%', 'R²: 0.6-0.7', 'ARI: 0.7-0.9', '90% var: ~25 comp', 'F1: 0.7-0.8'], 'Best For': ['Tabular data', 'High-dim data', 'Linear relationships', 'Spherical clusters', 'Visualization', 'Outlier detection']}; df = pd.DataFrame(methods); os.makedirs('docs', exist_ok=True); df.to_markdown('docs/method_comparison.md', index=False); print('✅ Method comparison table created: docs/method_comparison.md')"
 	@echo "✅ Documentation generated!"
 
 # Generate fresh requirements.txt from current environment
@@ -181,19 +164,19 @@ demo:
 	@echo "🎬 Running Quick Demo (one example from each category)..."
 	@echo "========================================================="
 	@echo "1/5 Classification Demo..."
-	@cd classification && python wine_classification.py > /dev/null 2>&1 && echo "✅ Classification OK" || echo "❌ Classification failed"
+	@(cd classification && python wine_classification.py > /dev/null 2>&1 && echo "✅ Classification OK" || echo "❌ Classification failed")
 	
 	@echo "2/5 Regression Demo..."
-	@cd regression && python housing_regression.py > /dev/null 2>&1 && echo "✅ Regression OK" || echo "❌ Regression failed"
+	@(cd regression && python housing_regression.py > /dev/null 2>&1 && echo "✅ Regression OK" || echo "❌ Regression failed")
 	
 	@echo "3/5 Clustering Demo..."
-	@cd clustering && python iris_clustering.py > /dev/null 2>&1 && echo "✅ Clustering OK" || echo "❌ Clustering failed"
+	@(cd clustering && python iris_clustering.py > /dev/null 2>&1 && echo "✅ Clustering OK" || echo "❌ Clustering failed")
 	
 	@echo "4/5 Dimensionality Reduction Demo..."
-	@cd dimensionality_reduction && python dimensionality_reduction.py > /dev/null 2>&1 && echo "✅ Dim Reduction OK" || echo "❌ Dim Reduction failed"
+	@(cd dimensionality_reduction && python dimensionality_reduction.py > /dev/null 2>&1 && echo "✅ Dim Reduction OK" || echo "❌ Dim Reduction failed")
 	
 	@echo "5/5 Anomaly Detection Demo..."
-	@cd anomaly_detection && python anomaly_detection.py > /dev/null 2>&1 && echo "✅ Anomaly Detection OK" || echo "❌ Anomaly Detection failed"
+	@(cd anomaly_detection && python anomaly_detection.py > /dev/null 2>&1 && echo "✅ Anomaly Detection OK" || echo "❌ Anomaly Detection failed")
 	
 	@echo "🎉 Demo completed!"
 
@@ -212,7 +195,7 @@ create-runner:
 	@chmod +x run_examples.sh
 	@echo "✅ Created run_examples.sh script"
 
-# Check system compatibility  
+# Check system compatibility.
 check:
 	@echo "🔍 System Compatibility Check..."
 	@echo "================================"

@@ -131,7 +131,7 @@ def main():
         start_time = time.time()
         
         tsne = TSNE(n_components=2, perplexity=perp, random_state=42, 
-                   n_iter=1000, learning_rate=200)
+                   max_iter=1000, learning_rate='auto', init='pca')
         X_tsne = tsne.fit_transform(X_scaled)
         
         elapsed = time.time() - start_time

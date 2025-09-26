@@ -236,7 +236,7 @@ Project ini menggunakan MIT License - lihat file [LICENSE](LICENSE) untuk detail
 Jika Anda memiliki pertanyaan atau menemukan issues:
 
 1. Cek [dokumentasi](./docs/) terlebih dahulu
-2. Lihat [Issues](https://github.com/username/ml-examples/issues) yang sudah ada
+2. Lihat [Issues](https://github.com/deft-orchestrator/ml-examples/issues) yang sudah ada
 3. Buat Issue baru dengan template yang sesuai
 4. Untuk pertanyaan umum, gunakan [Discussions](https://github.com/username/ml-examples/discussions)
 

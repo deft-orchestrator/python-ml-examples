@@ -5,7 +5,7 @@ Selamat datang di repository Python Machine Learning Examples! Panduan ini akan 
 ## 1. Kloning Repository
 Pertama, kloning repository ini ke mesin lokal Anda menggunakan Git.
 ```bash
-git clone https://github.com/yourusername/python-ml-examples.git
+git clone https://github.com/deft-orchestrator/python-ml-examples.git
 cd python-ml-examples
 ```
 
@@ -13,7 +13,7 @@ cd python-ml-examples
 Kami sangat merekomendasikan menggunakan lingkungan virtual untuk menghindari konflik dependensi.
 
 ### Menggunakan `venv` (bawaan Python):
-```bash
+```bash.venv
 # Buat lingkungan virtual
 python -m venv venv
 
